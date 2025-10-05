@@ -1,10 +1,10 @@
 [tool.poetry]
-name = "alias-manager"
+name = "locale-mapper"
 version = "0.1.0"
-description = "Clean Architecture Alias Management API with FastAPI and MongoDB"
+description = "Clean Architecture Locale Mapping API with FastAPI and MongoDB"
 authors = ["Thiago Moura <thmoura14@gmail.com>"]
 readme = "README.md"
-packages = [{include = "alias_manager", from = "src"}]
+packages = [{include = "locale_mapper", from = "src"}]
 
 [tool.poetry.dependencies]
 python = "^3.9"
