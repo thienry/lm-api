@@ -2,6 +2,6 @@
 Domain entities package.
 """
 
-from .alias import Alias
+from src.domain.entities.alias import Alias
 
 __all__ = ["Alias"]

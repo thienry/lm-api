@@ -3,7 +3,7 @@ Domain exceptions package.
 """
 
 
-from .domain_exceptions import (
+from src.domain.exceptions.domain_exceptions import (
   DomainException,
   ValidationError,
   AliasValidationError,

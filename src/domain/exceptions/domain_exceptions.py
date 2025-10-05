@@ -12,21 +12,22 @@ class ValidationError(DomainException):
   pass
 
 
-class AliasValidationError(ValidationError):
-  """Raised when an alias validation error occurs."""
+class PersistenceError(DomainException):
+  """Raised when a persistence error occurs."""
   pass
 
 
-class InvalidNameError(ValidationError):
-  """Raised when a name is invalid."""
-  pass
+class EntityNotFoundError(PersistenceError):
+  """Raised when an entity is not found in the persistence layer."""
+  def __init__(self, entity_id: str, entity_type: str = 'Entity') -> None:
+    self.entity_id = entity_id
+    self.entity_type = entity_type
+    super().__init__(f'{entity_type} with ID "{entity_id}" not found.')
 
 
-class InvalidDescriptionError(ValidationError):
-  """Raised when a description is invalid."""
-  pass
-
-
-class InvalidModifierError(ValidationError):
-  """Raised when a modifier is invalid."""
-  pass
+class DuplicateEntityError(PersistenceError):
+  """Raised when a duplicate entity is found in the persistence layer."""
+  def __init__(self, entity_id: str, entity_type: str = 'Entity') -> None:
+    self.entity_id = entity_id
+    self.entity_type = entity_type
+    super().__init__(f'Duplicate {entity_type} with ID "{entity_id}" already exists.')

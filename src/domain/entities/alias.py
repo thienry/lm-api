@@ -2,7 +2,7 @@ from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Optional
 
-from ..exceptions.domain_exceptions import (
+from src.domain.exceptions.alias_exceptions import (
   InvalidNameError,
   InvalidDescriptionError,
   InvalidModifierError
